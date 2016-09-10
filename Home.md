@@ -24,23 +24,24 @@ var
  MP : TMathParser;
  Error: TError;
 begin
- MP := TMathParser.Create;
- try
-   MP.Expression := 'a + b';
-   MP.Variables.Add('A', 5);
-   MP.Variables.Add('b', 3);   
-   Error := MP.GetLastError;
-   if Error.IsNoError then
-     ShowMessage(MP.ParserResult.ToString)
-   else
-     ShowMessage(Error.ToString);
-     
-   // change variable :
-   MP.Variables['A'] := 7;
-   ShowMessage(MP.ParserResult.ToString);
- finally
-  MP.Free;
- end;
+    MP := TMathParser.Create;
+    try
+      MP.Expression     := 'a + b';
+      MP.Variables['A'] := 5;
+      MP.Variables['b'] := 3;
+      Error             := MP.GetLastError;
+      if Error.IsNoError then
+        Writeln(MP.ParserResult.ToString)
+      else
+        Writeln(Error.ToString);
+
+      // change variable :
+      MP.Variables['A'] := 7;
+      Writeln(MP.ParserResult.ToString);
+    finally
+      MP.Free;
+    end;
+    Readln;
 end;
 ```
 How to use dynamic variables:
@@ -49,26 +50,28 @@ var
  MP : TMathParser;
  Error: TError;
 begin
- MP := TMathParser.Create;
- try
-   MP.Expression := 'a + b';
-   MP.Variables.Add('A',
-      function: Double
-      begin
-        Result := 3 + 3
-      end);
-   MP.Variables.Add('b',
-      function: Double
-      begin
-        Result := 4
-      end);  
-   Error := MP.GetLastError;
-   if Error.IsNoError then
-     ShowMessage(MP.ParserResult.ToString)
-   else
-     ShowMessage(Error.ToString);
- finally
-  MP.Free;
- end;
+    MP := TMathParser.Create;
+    try
+      MP.Expression := 'a + b';
+
+      MP.Variables['A'] := function: Double
+        begin
+          Result := 3 + 3
+        end;
+
+      MP.Variables['b'] := function: Double
+        begin
+          Result := 4
+        end;
+
+      Error := MP.GetLastError;
+      if Error.IsNoError then
+        Writeln(MP.ParserResult.ToString)
+      else
+        Writeln(Error.ToString);
+    finally
+      MP.Free;
+    end;
+    Readln;
 end;
 ```
