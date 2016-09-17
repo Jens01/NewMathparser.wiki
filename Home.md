@@ -2,16 +2,16 @@ How to use :
 ```delphi
 var
  MP : TMathParser;
- Error: TError;
+ R  : Double;
 begin
     MP := TMathParser.Create;
     try
       MP.Expression := '((4+5)6)7 + Min(3, 4, 5)';
-      Error         := MP.GetLastError;
-      if Error.IsNoError then
-        write(MP.ParserResult.ToString)
+      R             := MP.ParserResult;
+      if MP.Error.IsNoError then
+        write(R.ToString)
       else
-        write(Error.ToString);
+        write(MP.Error.ToString);
     finally
       MP.Free;
     end;
@@ -22,18 +22,18 @@ How to use variables:
 ```delphi
 var
  MP : TMathParser;
- Error: TError;
+ R  : Double;
 begin
     MP := TMathParser.Create;
     try
       MP.Expression     := 'a + b';
       MP.Variables['A'] := 5;
       MP.Variables['b'] := 3;
-      Error             := MP.GetLastError;
-      if Error.IsNoError then
-        Writeln(MP.ParserResult.ToString)
+      R                 := MP.ParserResult;
+      if MP.Error.IsNoError then
+        Writeln(R.ToString)
       else
-        Writeln(Error.ToString);
+        Writeln(MP.Error.ToString);
 
       // change variable :
       MP.Variables['A'] := 7;
@@ -48,7 +48,7 @@ How to use dynamic variables:
 ```delphi
 var
  MP : TMathParser;
- Error: TError;
+ R  : Double;
 begin
     MP := TMathParser.Create;
     try
@@ -64,11 +64,11 @@ begin
           Result := 4
         end;
 
-      Error := MP.GetLastError;
-      if Error.IsNoError then
-        Writeln(MP.ParserResult.ToString)
+      R := MP.ParserResult;
+      if MP.Error.IsNoError then
+        Writeln(R.ToString)
       else
-        Writeln(Error.ToString);
+        Writeln(MP.Error.ToString);
     finally
       MP.Free;
     end;
